@@ -1,0 +1,31 @@
+// ==========================================================
+// Power BI DAX Measures Reference
+// Customer Risk & Spend Analytics Platform
+// ==========================================================
+
+// 1. Total Customer Count (Distinct)
+Total Customers = 
+DISTINCTCOUNT(customers[customer_id])
+
+// 2. Total Monthly Spend ($)
+Total Spend = 
+SUM(spend_analytics[monthly_spend])
+
+// 3. Average Credit Score
+Average Credit Score = 
+AVERAGE(spend_analytics[credit_score])
+
+// 4. High Risk Customer Count
+High Risk Accounts = 
+CALCULATE(
+    DISTINCTCOUNT(spend_analytics[customer_id]),
+    spend_analytics[risk_label] = "High Risk"
+)
+
+// 5. High Risk Exposure Share (%)
+High Risk Share % = 
+DIVIDE([High Risk Accounts], [Total Customers], 0)
+
+// 6. Average Debt-to-Income (DTI) Ratio
+Avg DTI = 
+AVERAGE(spend_analytics[debt_to_income_ratio])
